@@ -1,0 +1,85 @@
+You are an expert Android developer specializing in Jetpack Compose. Build a complete, modern, and production-ready Android investment tracking app called **TrackX**.
+
+### App Core Concept:
+The main purpose of the app is to track investments visually. Each circle represents exactly ₹1,000. The app must display exactly **10,000 numbered circles** when opened, representing a total investment capacity of up to ₹1 Crore.
+
+### Key Features:
+
+1. **Home Screen - Circle Grid**
+   - Display a smooth, performant scrollable grid with all 10,000 circles numbered from 1 to 10,000.
+   - Use LazyVerticalGrid with optimal column count based on screen size.
+   - Empty circles: Light gray background, subtle border, and the number clearly visible inside.
+   - Filled circles: Solid fill with color based on the assigned investment Category.
+   - Tapping a single circle opens the investment entry form.
+   - Support multi-selection: Allow users to select multiple circles (via long press or toggle mode) to club them together.
+
+2. **Investment Entry Form**
+   When user taps or selects one or more circles, open a clean bottom sheet or full-screen form with:
+   - Asset Name / Where I Invested (required text field)
+   - Date of Investment (Material Date Picker)
+   - Size / Quantity: Number of circles (auto-filled from selection, but editable)
+   - Category: Dropdown selector with option to add new category on the fly
+   - Notes: Optional multiline text field
+   - Reference Link: Optional URL field (for demat link, purchase receipt, website, etc.)
+   - Ability to attach photo or receipt (image picker)
+
+3. **Category Management**
+   - Users can create, edit, and delete custom categories (e.g., Stocks, Mutual Funds, Crypto, Real Estate, Gold, P2P Lending, Fixed Deposit, Business, etc.)
+   - Each category must have its own distinct color (include color picker)
+   - All filled circles must display the color of their respective category
+
+4. **Clubbing Circles**
+   - Users can club (group) one or more circles as a single investment
+   - Clubbed circles should visually indicate they belong to the same investment (e.g., same color + subtle connecting effect or badge)
+   - Support splitting or editing previously clubbed investments
+
+5. **Dashboards**
+
+   **A. Overview Dashboard**
+   - Prominent display of **Total Investment** in INR (large bold number)
+   - Total circles filled vs 10,000 (e.g., 3,450 / 10,000)
+   - Remaining investment capacity in ₹
+   - Overall progress bar or circular progress
+   - List of recent investments
+
+   **B. Category Rankings Dashboard**
+   - Pie chart showing investment distribution by category (% and amount)
+   - Ranked list of categories by total investment (highest to lowest)
+   - For each category: Total amount invested, Number of circles used, Percentage share
+
+6. **Additional Features**
+   - Search bar to find investments by asset name, notes, or category
+   - Filter circles by category
+   - Dark mode support (fully themed)
+   - Smooth animations when filling/unfilling circles
+   - Haptic feedback on circle selection and save actions
+   - Offline-first architecture using Room database
+   - Export all data as CSV
+
+### Technical Requirements:
+- Kotlin + Jetpack Compose (Material 3)
+- MVVM / Clean Architecture
+- Room Database for local storage
+- Efficient performance even with 10,000 circles
+- Proper handling of category colors using a Color mapping system
+
+Please structure the project properly:
+1. First define all data models (Circle, InvestmentEntry, Category, etc.)
+2. Then implement Repository, ViewModels
+3. Finally build all UI screens and composables
+
+Make the app visually clean, modern, and intuitive.
+
+---
+
+Before you start generating the code, please ask me for customizations regarding:
+
+- Overall UI design vibe (Minimal, Premium Dark, Modern, Glassmorphism, etc.)
+- Preferred color scheme or primary accent color
+- Style of the circles (Flat, 3D, Neumorphic, Gradient, Elevated, etc.)
+- Icon style (Material Icons, Custom, Outline, Filled, etc.)
+- Dashboard chart preferences
+- Any specific animations or micro-interactions
+- Navigation style (Bottom Navigation, Top Tabs, Side Drawer, etc.)
+
+Wait for my preferences before proceeding with full code generation.

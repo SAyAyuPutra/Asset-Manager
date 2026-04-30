@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "jfaC8hfictsmB34RGNHQm"
+uri = "file://artifacts/trackx/assets/images/icon.png"
+type = "image"
+title = "generated_image"

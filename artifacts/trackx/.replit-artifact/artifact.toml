@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "TrackX"
+version = "1.0.0"
+id = "artifacts/trackx"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 18103
+
+[services.development]
+run = "pnpm --filter @workspace/trackx run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/trackx", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/trackx", "run", "serve" ]
+
+[services.env]
+PORT = "18103"
+BASE_PATH = "/"
